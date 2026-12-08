@@ -49,8 +49,6 @@ brew "git"
 brew "gnupg"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
-# Agent multiplexer that lives in your terminal
-brew "herdr"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Install and debug iPhone apps from the command-line
@@ -107,6 +105,8 @@ brew "wget"
 brew "xcodegen"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
+# OpenCode V2 - the AI coding agent for the terminal
+brew "anomalyco/tap/opencode-v2", trusted: true
 # CLI app to manage your Apple Notes and Apple reminders
 brew "antoniorodr/memo/memo"
 brew "yakitrak/yakitrak/notesmd-cli"
@@ -114,9 +114,13 @@ brew "yakitrak/yakitrak/notesmd-cli"
 cask "blip"
 # Voice and text chat software
 cask "discord"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Chinese typeface with strokes based on regular-script handwriting
 cask "font-lxgw-wenkai"
+# Five monospaced coding families with matching character widths
 cask "font-monaspace"
+# Monaspace coding typefaces patched with Nerd Fonts icons
 cask "font-monaspace-nf"
 # Web browser
 cask "google-chrome"
@@ -126,6 +130,8 @@ cask "iina"
 cask "mos"
 # Apple Notes extension
 cask "pronotes"
+# Control your tools with a few keystrokes
+cask "raycast"
 # Unpacks archive files
 cask "the-unarchiver"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
@@ -158,8 +164,8 @@ cargo "nu_plugin_gstat"
 cargo "nu_plugin_highlight"
 cargo "nu_plugin_inc"
 cargo "nu_plugin_polars"
+cargo "nufmt", source: "https://github.com/nushell/nufmt"
 cargo "ripgrep"
 cargo "tauri-cli"
-cargo "topiary-cli"
 cargo "ui-cli"
 uv "graphifyy"
