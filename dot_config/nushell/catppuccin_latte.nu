@@ -27,6 +27,8 @@ let theme = {
     crust: "#dce0e8"
 }
 
+$env.CATPPUCCIN_THEME = $theme
+
 let scheme = {
     recognized_command: $theme.blue
     unrecognized_command: $theme.text

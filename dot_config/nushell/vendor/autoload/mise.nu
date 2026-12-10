@@ -16,13 +16,20 @@ def --env "update-env" [] {
   }
 }
 export-env {
-  $env.PATH = (r#'/Users/jenkin/.local/share/mise/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/jenkin/.cargo/bin:/Users/jenkin/.bun/bin:/opt/homebrew/opt/mise/bin:/Users/jenkin/.local/share/mise/installs/node/24.21.0/bin:/Users/jenkin/.local/bin:/Applications/Obsidian.app/Contents/MacOS:/opt/homebrew/opt/postgresql@17/bin:/opt/homebrew/opt/openjdk@17/bin:/Users/jenkin/.antigravity/antigravity/bin:/opt/local/bin:/Users/jenkin/.cargo/bin:/Users/jenkin/.bun/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/jenkin/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/Users/jenkin/Library/Application Support/com.superlogical.rex/RexServer/Versions/2061/Rex Server.app/Contents/MacOS'# | split row (char esep))
+  let deactivation_ops = if "__MISE_DIFF" in $env {
+    try {
+      with-env { MISE_SHELL: "nu", __MISE_RESET: "1" } { ^"/opt/homebrew/bin/mise" deactivate }
+      | parse vars
+      | where name != "__MISE_ORIG_PATH"
+    } catch {
+      []
+    }
+  } else {
+    []
+  }
+  $deactivation_ops | update-env
+  $env.PATH = (r#'/Users/jenkin/.local/share/mise/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/jenkin/.cargo/bin:/Users/jenkin/.bun/bin:/Users/jenkin/.cargo/bin:/Users/jenkin/.bun/bin:/Users/jenkin/.local/share/mise/installs/node/24.21.0/bin:/Users/jenkin/.local/bin:/Applications/Obsidian.app/Contents/MacOS:/opt/homebrew/opt/postgresql@17/bin:/opt/homebrew/opt/openjdk@17/bin:/Users/jenkin/.antigravity/antigravity/bin:/opt/local/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/jenkin/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/Users/jenkin/Library/Application Support/com.superlogical.rex/RexServer/Versions/2275/Rex Server.app/Contents/MacOS:/opt/homebrew/opt/mise/bin'# | split row (char esep))
 
-  'hide,LUA_INIT,
-set,PATH,/opt/homebrew/bin:/opt/homebrew/sbin:/Users/jenkin/.cargo/bin:/Users/jenkin/.bun/bin:/opt/homebrew/opt/mise/bin:/Users/jenkin/.local/share/mise/installs/node/24.21.0/bin:/Users/jenkin/.local/bin:/Applications/Obsidian.app/Contents/MacOS:/opt/homebrew/opt/postgresql@17/bin:/opt/homebrew/opt/openjdk@17/bin:/Users/jenkin/.antigravity/antigravity/bin:/opt/local/bin:/Users/jenkin/.cargo/bin:/Users/jenkin/.bun/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/Apple/usr/bin:/Users/jenkin/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/Users/jenkin/Library/Application Support/com.superlogical.rex/RexServer/Versions/2061/Rex Server.app/Contents/MacOS
-hide,MISE_SHELL,
-hide,__MISE_DIFF,
-hide,__MISE_SESSION,' | parse vars | update-env
   $env.MISE_SHELL = "nu"
   let mise_hook = {
     condition: { "MISE_SHELL" in $env }
