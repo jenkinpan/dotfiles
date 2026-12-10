@@ -91,8 +91,6 @@ brew "superfile"
 brew "tectonic"
 # Enables extra languages support for Tesseract
 brew "tesseract-lang"
-# Terminal multiplexer
-brew "tmux"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Parser generator tool
